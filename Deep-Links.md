@@ -11,6 +11,11 @@ It relies on applications installed on your device that assumes the responsibili
 
 There are some times where you would want to drill down even further into a plugin. This is where the custom development comes in
 
+[In the plugin, the developer can register many deeplinks in the **appData** to make it **exposed** to other plugins, and when one of the plugins is clicked in the deeplinks section in the **CP**, all the deeplinks related to this specific plugin will be retrieved by this plugin's id.
+
+* We will use **appData** as a storage to make the data shareable between all plugins
+
+* These values will be saved in the appData using the tag **$$deeplinks**]
 
 
 ## Methods
