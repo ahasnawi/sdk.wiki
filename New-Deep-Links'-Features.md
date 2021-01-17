@@ -16,7 +16,7 @@ In the plugin, the developer can register many deeplinks in the **appData** to m
 ## Methods
 ### `buildfire.deeplink.getDeeplink(deeplinkId, callback)`
 
-this function is to get a deeplink by the id the developer provides
+this function is to get a deeplink by the id, which developer provides
 * _Arguments:_
 1. **deeplinkId**: The ID of the deeplink record
 1. **callback**: the function that will be executed after the process is done
@@ -162,7 +162,6 @@ getAllDeeplinks : function(options, callback) {
                 }
             })
       }
-
 ```
 
 ### `buildfire.deeplink.unregisterDeeplink(deeplinkId, callback)`
@@ -184,5 +183,4 @@ unregisterDeeplink : function(deeplinkId, callback) {
                 }
             })
      }
-
 ```
