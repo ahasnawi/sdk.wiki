@@ -11,11 +11,8 @@ It relies on applications installed on your device that assumes the responsibili
 
 There are some times where you would want to drill down even further into a plugin. This is where the custom development comes in
 
-[In the plugin, the developer can register many deeplinks in the **appData** to make it **exposed** to other plugins, and when one of the plugins is clicked in the deeplinks section in the **CP**, all the deeplinks related to this specific plugin will be retrieved by this plugin's id.
+[In the plugin, the developer can register many deeplinks to make it **exposed** to other plugins, and when one of the plugins is clicked in the deeplinks section in the **CP**, all the deeplinks related to this specific plugin will be retrieved by this plugin's id.
 
-* We will use **appData** as a storage to make the data shareable between all plugins
-
-* These values will be saved in the appData using the tag **$$deeplinks**]
 
 
 ## Methods
@@ -32,18 +29,11 @@ This is how this feature looks like when you try adding/editing an action item:
 ![Deep Link](https://s3-us-west-2.amazonaws.com/pluginserver.prod/docResources/actionItemDialog-withDeeplink.png)
 
 
-* Values that will be saved in the deeplink's object are:
+* Parameters that should be passed in the options argument are:
 1. **name**:  the name of the deeplink
 1. **deeplinkId**:  The ID of the deeplink record
 1. **imageUrl**: _[optional]_
 1. **deeplinkData**:  the deeplinkData that will be sent when this deeplink is used
-1. **pluginInstanceId** :  the current plugin instanceId
-1. **pluginTypeId**: the id that describes the type of the current plugin
-
-* The indexing data will be : 
-1. **string1**: The instanceId of the current plugin is saved here
-1. **text**: We might use this in the CP side searching
-1. **array1**: This array will hold the ID the developer inserts in (deeplinkId), to make accessing a specific deeplink easier
 
 * In this function, we will first look if the deeplink we want to register already exists; so if it exists, it will be updated, otherwise this function will insert a new one
 
