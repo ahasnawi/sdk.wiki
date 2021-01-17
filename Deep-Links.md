@@ -11,29 +11,31 @@ It relies on applications installed on your device that assumes the responsibili
 
 There are some times where you would want to drill down even further into a plugin. This is where the custom development comes in
 
-[In the plugin, the developer can register many deeplinks to make it **exposed** to other plugins, and when one of the plugins is clicked in the deeplinks section in the **CP**, all the deeplinks related to this specific plugin will be retrieved by this plugin's id.
-
+A deeplink can also be registered to be used with action items allowing the user to navigate to your plugin passing data you have already registered.
 
 
 ## Methods
 
 ### `buildfire.deeplink.registerDeeplink(options, callback)`
 
-this function is to register a deeplink into the appData
-* _Arguments:_
-1. **options**: This object will hold the id, name, deeplinkData, imageUrl, actionTextLabel, and hideActionText properties of the deeplink
-1. **callback**: the function that will be executed when the insertion is finished
+this function is to register a deeplink into the appData.
 
-This is how this feature looks like when you try adding/editing an action item:
+When a deeplink is registered it will show in the Control Panel action item dialogs when adding/editing an action item as shown below:
 
 ![Deep Link](https://s3-us-west-2.amazonaws.com/pluginserver.prod/docResources/actionItemDialog-withDeeplink.png)
 
+In this example the developer has registered a deeplink with the name "John Doe" so that when the action item is executed it would navigate to the plugin passing the data that identifies "John Doe" allowing the plugin to internally navigate to that person.
+
+For more info on how to show action items dialog on control side please refer to [How-to-use-action-Items](https://github.com/BuildFire/sdk/wiki/How-to-use-action-Items).
+* _Arguments:_
+. **options**: This object will hold the id, name, deeplinkData, imageUrl, actionTextLabel, and hideActionText properties of the deeplink
+. **callback**: the function that will be executed when the insertion is finished
 
 * Parameters that should be passed in the options argument are:
-1. **name**:  the name of the deeplink
+1. **name**:  the name of the deeplink in action items dialog
 1. **deeplinkId**:  The ID of the deeplink record
-1. **imageUrl**: _[optional]_
-1. **deeplinkData**:  the deeplinkData that will be sent when this deeplink is used
+1. **imageUrl**: _[optional]_ An image url to show next to the deeplink in action items dialog
+1. **deeplinkData**:  the deeplinkData that will be sent when navigating to the plugin through the action item
 
 * In this function, we will first look if the deeplink we want to register already exists; so if it exists, it will be updated, otherwise this function will insert a new one
 
