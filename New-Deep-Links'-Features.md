@@ -23,29 +23,14 @@ this function is to get a deeplink by the id, which developer provides
 
 #### example
 ```
-getDeeplink : function(deeplinkId, callback) {
-            buildfire.getContext(function(err, context) {
-                if(err) return callback(err, null);
-                if(context && context.instanceId) {
-                    var searchOptions = {
-                        filter : {
-                            "_buildfire.index.string1" : context.instanceId,
-                            "_buildfire.index.array1.string1" : deeplinkId
-                        }
-                    };
-                    buildfire.appData.search(searchOptions, '$$deeplinks', function(err, result) {
-                        if(err) return callback(err, null);
-                        if(result) { 
-                            callback(null, result[0]);
-                        } else {
-                            callback(null, null);
-                        }
-                    })  
-                } else {
-                    callback('no context', null);
-                }
-            })
-        },
+buildfire.deeplink.getDeeplink(deeplinkId, function(err, result) {
+  if(err) return callback(err, null);
+  if(result) {
+    console.log('RESULT', result);
+  } else {
+    console.log('NO RESULT');
+  }
+});
 ```
 
 ### `buildfire.deeplink.registerDeeplink(options, callback)`
@@ -75,57 +60,10 @@ this function is to register a deeplink into the appData
 
 #### example
 ```
-registerDeeplink : function(options, callback) {
-            if(!options) {
-                return callback('Missing options parameter', null);
-            };
-            if(!options.id)  {
-                return callback('Missing deeplink id',null);
-            }
-            if(!options.name) {
-                return callback('Missing deeplink name', null);
-            };
-            if(!options.deeplinkData) {
-                return callback('Missing deeplink deeplinkData', null);
-            };
-
-            buildfire.getContext((err, context) => {
-                if(err) {
-                    callback(err, null);
-                } else {
-                    if(context && context.instanceId && context.pluginId) {
-                        let deeplinkItem = {
-                            name: options.name,
-                            deeplinkId: options.id,
-                            imageUrl: options.imageUrl,
-                            deeplinkData: options.deeplinkData,
-                            actionTextLabel: options.actionTextLabel,
-                            hideActionText: options.hideActionText,
-                            pluginInstanceId: context.instanceId,
-                            pluginTypeId: context.pluginId,
-                            _buildfire : {
-                                index : {
-                                    string1: context.instanceId,
-                                    text: options.name,,
-                                    array1: [{string1: options.id}]
-                                }
-                            }
-                        };
-
-                        this.getDeeplink(options.id, function(err, result) {
-                            if(err) return callback(err, null);
-                            if(result) {
-                                buildfire.appData.update(result.id, deeplinkItem, '$$deeplinks', callback);
-                            } else {
-                                buildfire.appData.insert(deeplinkItem, '$$deeplinks', false, callback);
-                            }
-                        });
-                    } else {
-                        callback('no context', null);
-                    }
-                }
-            });
-      }
+buildfire.deeplink.registerDeeplink(options, (err, result) => {
+  if(err) return console.log(err);
+  console.log('INSERTED/UPDATED DEEPLINK', result);
+})
 ```
 
 ### `buildfire.deeplink.getAllDeeplinks(options, callback)`
@@ -142,26 +80,12 @@ this function is to get all the deeplinks from the appData according to the plug
 
 #### example
 ```
-getAllDeeplinks : function(options, callback) {
-            options = options || {};
-            buildfire.getContext(function(err, context) {
-                if(err) {
-                    callback(err, null);
-                } else {
-                    if(context && context.instanceId) {
-                        var searchOptions = {
-                            pageSize : options.pageSize,
-                            filter: {
-                                "_buildfire.index.string1" : context.instanceId
-                            }
-                        }
-                        buildfire.appData.search(searchOptions, '$$deeplinks', callback);
-                    } else {
-                        callback('no context', null);
-                    }
-                }
-            })
-      }
+buildfire.deeplink.getAllDeeplinks({}, (err, res) => {
+  if(err) return console.log(err);
+  if(res) {
+    console.log(res);
+  }
+});
 ```
 
 ### `buildfire.deeplink.unregisterDeeplink(deeplinkId, callback)`
@@ -173,14 +97,8 @@ this function is to delete or unregister a deeplink from the appData
 
 #### example
 ```
-unregisterDeeplink : function(deeplinkId, callback) {
-         this.getDeeplink(deeplinkId, function(err, result) {
-                if(err) return callback(err, null);
-                if(result) {
-                    buildfire.appData.delete(result.id, '$$deeplinks', callback);
-                } else {
-                    callback('no result found for this deeplink id', null);
-                }
-            })
-     }
+buildfire.deeplink.unregisterDeeplink(deeplinkId, (err, result) => {
+  if(err) return console.log(err);
+  console.log('DELETED DEEPLINK', result);
+});
 ```
