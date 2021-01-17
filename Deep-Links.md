@@ -27,7 +27,7 @@ this function is to register a deeplink into the appData
 1. **options**: This object will hold the id, name, deeplinkData, imageUrl, actionTextLabel, and hideActionText properties of the deeplink
 1. **callback**: the function that will be executed when the insertion is finished
 
-This how the feature looks on the control side
+This is how this feature looks like when you try adding/editing an action item:
 
 ![Deep Link](https://s3-us-west-2.amazonaws.com/pluginserver.prod/docResources/actionItemDialog-withDeeplink.png)
 
