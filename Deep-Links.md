@@ -20,6 +20,45 @@ There are some times where you would want to drill down even further into a plug
 
 ## Methods
 
+### `buildfire.deeplink.registerDeeplink(options, callback)`
+
+this function is to register a deeplink into the appData
+* _Arguments:_
+1. **options**: This object will hold the id, name, deeplinkData, imageUrl, actionTextLabel, and hideActionText properties of the deeplink
+1. **callback**: the function that will be executed when the insertion is finished
+
+![Deep Link](https://s3-us-west-2.amazonaws.com/pluginserver.prod/docResources/actionItemDialog-withDeeplink.png)
+
+* Values that will be saved in the deeplink's object are:
+1. **name**:  the name of the deeplink
+1. **deeplinkId**:  The ID of the deeplink record
+1. **imageUrl**: _[optional]_
+1. **deeplinkData**:  the deeplinkData that will be sent when this deeplink is used
+1. **pluginInstanceId** :  the current plugin instanceId
+1. **pluginTypeId**: the id that describes the type of the current plugin
+
+* The indexing data will be : 
+1. **string1**: The instanceId of the current plugin is saved here
+1. **text**: We might use this in the CP side searching
+1. **array1**: This array will hold the ID the developer inserts in (deeplinkId), to make accessing a specific deeplink easier
+
+* In this function, we will first look if the deeplink we want to register already exists; so if it exists, it will be updated, otherwise this function will insert a new one
+
+#### example
+```
+const options = {
+  name: "Deep link name", 
+  deeplinkData: {val: "Deep link data"}, // it is not a must to be an object as this example
+  id: "Deeplink Id", 
+  imageUrl: "imageUrl", 
+};
+
+buildfire.deeplink.registerDeeplink(options, (err, result) => {
+  if(err) return console.log(err);
+  console.log('INSERTED/UPDATED DEEPLINK', result);
+})
+```
+
 ### `buildfire.deeplink.getDeeplink(deeplinkId, callback)`
 
 this function is to get a deeplink by the id, which developer provides
@@ -37,48 +76,6 @@ buildfire.deeplink.getDeeplink(deeplinkId, function(err, result) {
     console.log('NO RESULTS');
   }
 });
-```
-
-### `buildfire.deeplink.registerDeeplink(options, callback)`
-
-this function is to register a deeplink into the appData
-* _Arguments:_
-1. **options**: This object will hold the id, name, deeplinkData, imageUrl, actionTextLabel, and hideActionText properties of the deeplink
-1. **callback**: the function that will be executed when the insertion is finished
-
-
-* Values that will be saved in the deeplink's object are:
-1. **name**:  the name of the deeplink
-1. **deeplinkId**:  The ID of the deeplink record
-1. **imageUrl**: _[optional]_
-1. **deeplinkData**:  the deeplinkData that will be sent when this deeplink is used
-1. **actionTextLabel**: _[optional]_
-1. **hideActionText**: _[optional]_
-1. **pluginInstanceId** :  the current plugin instanceId
-1. **pluginTypeId**: the id that describes the type of the current plugin
-
-* The indexing data will be : 
-1. **string1**: The instanceId of the current plugin is saved here
-1. **text**: We might use this in the CP side searching
-1. **array1**: This array will hold the ID the developer inserts in (deeplinkId), to make accessing a specific deeplink easier
-
-* In this function, we will first look if the deeplink we want to register already exists; so if it exists, it will be updated, otherwise this function will insert a new one
-
-#### example
-```
-const options = {
-  name: "Deep link name", 
-  deeplinkData: {val: "Deep link data"}, // it is not a must to be an object as this example
-  id: "Deeplink Id", 
-  actionTextLabel: "Action text label", 
-  imageUrl: "imageUrl", 
-  hideActionText: true //boolean
-};
-
-buildfire.deeplink.registerDeeplink(options, (err, result) => {
-  if(err) return console.log(err);
-  console.log('INSERTED/UPDATED DEEPLINK', result);
-})
 ```
 
 ### `buildfire.deeplink.getAllDeeplinks(options, callback)`
