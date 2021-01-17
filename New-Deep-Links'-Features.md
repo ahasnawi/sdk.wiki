@@ -24,11 +24,11 @@ this function is to get a deeplink by the id, which developer provides
 #### example
 ```
 buildfire.deeplink.getDeeplink(deeplinkId, function(err, result) {
-  if(err) return callback(err, null);
+  if(err) return console.log(err);
   if(result) {
     console.log('RESULT', result);
   } else {
-    console.log('NO RESULT');
+    console.log('NO RESULTS');
   }
 });
 ```
@@ -60,6 +60,15 @@ this function is to register a deeplink into the appData
 
 #### example
 ```
+const options = {
+  name: "Deep link name", 
+  deeplinkData: {val: "Deep link data"}, // it is not a must to be an object as this example
+  id: "Deeplink Id", 
+  actionTextLabel: "Action text label", 
+  imageUrl: "imageUrl", 
+  hideActionText: true //boolean
+};
+
 buildfire.deeplink.registerDeeplink(options, (err, result) => {
   if(err) return console.log(err);
   console.log('INSERTED/UPDATED DEEPLINK', result);
