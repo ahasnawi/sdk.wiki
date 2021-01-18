@@ -34,18 +34,17 @@ For more info on how to show action items dialog on control side please refer to
 * Parameters that should be passed in the options argument are:
 1. **name**:  the name of the deeplink in action items dialog
 1. **deeplinkId**:  The ID of the deeplink record
+1. **deeplinkData**:  the data object that will be sent when navigating to the plugin through the action item
 1. **imageUrl**: _[optional]_ An image url to show next to the deeplink in action items dialog
-1. **deeplinkData**:  the deeplinkData that will be sent when navigating to the plugin through the action item
 
-* In this function, we will first look if the deeplink we want to register already exists; so if it exists, it will be updated, otherwise this function will insert a new one
+* In this function, we will first look if the deeplink you want to register already exists; if the deeplink ID exists it will be updated, otherwise this function will insert a new deeplink
 
 #### example
 ```
 const options = {
-  name: "Deep link name", 
-  deeplinkData: {val: "Deep link data"}, // it is not a must to be an object as this example
-  id: "Deeplink Id", 
-  imageUrl: "imageUrl", 
+  id: "PERSON-431"
+  name: "John Doe", 
+  deeplinkData: {personId: "PERSON-431"},
 };
 
 buildfire.deeplink.registerDeeplink(options, (err, result) => {
