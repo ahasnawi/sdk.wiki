@@ -29,13 +29,13 @@ In this example the developer has registered a deeplink with the name "John Doe"
 For more info about action items dialog on control side please refer to [How-to-use-action-Items](https://github.com/BuildFire/sdk/wiki/How-to-use-action-Items).
 
 _Arguments:_
-* **options**: This object will hold the deeplink properties as follows:
-  * **deeplinkId**:  The ID of the deeplink record
-  * **name**:  the name of the deeplink in action items dialog
-  * **deeplinkData**:  the data object that will be sent when navigating to the plugin through the action item
-  * **imageUrl**: _[optional]_ An image url to show next to the deeplink in action items dialog
+* `options`: This object will hold the deeplink properties as follows:
+  * `deeplinkId`:  The ID of the deeplink record
+  * `name`:  the name of the deeplink in action items dialog
+  * `deeplinkData`:  the data object that will be sent when navigating to the plugin through the action item
+  * `imageUrl`: _[optional]_ An image url to show next to the deeplink in action items dialog
 
-* **callback**: the function that will be executed when the insertion is finished
+* `callback`: the function that will be executed when the insertion is finished
 
 
 In this function, we will first look if the deeplink you want to register already exists; if the deeplink ID exists it will be updated, otherwise this function will insert a new deeplink
@@ -43,7 +43,7 @@ In this function, we will first look if the deeplink you want to register alread
 #### example
 ```
 const options = {
-  id: "PERSON-431"
+  id: "PERSON-431",
   name: "John Doe", 
   deeplinkData: {personId: "PERSON-431"},
 };
@@ -59,8 +59,8 @@ buildfire.deeplink.registerDeeplink(options, (err, result) => {
 this function is to get a deeplink by the id, which developer provides
 
 _Arguments:_
-* **deeplinkId**: The ID of the deeplink record
-* **callback**: the function that will be executed after the process is done
+* `deeplinkId`: The ID of the deeplink record
+* `callback`: the function that will be executed after the process is done
 
 #### example
 ```
@@ -79,8 +79,8 @@ buildfire.deeplink.getDeeplink("PERSON-431", function(err, result) {
 this function is to get all the deeplinks from the appData according to the plugin instance Id
 
 _Arguments:_
-* **options**: This object will hold the data that will be used to search (This parameter isn't used for the time being you can send it as null)
-* **callback**: The function that will be executed when the search process is done
+* `options`: This object will hold the data that will be used to search (This parameter isn't used for the time being you can send it as null)
+* `callback`: The function that will be executed when the search process is done
 
 #### example
 ```
@@ -97,8 +97,8 @@ buildfire.deeplink.getAllDeeplinks({}, (err, res) => {
 this function is to delete or unregister a deeplink from the appData
 
 _Arguments:_
-* **deeplinkId**: The ID of the deeplink record
-* **callback**: the function that will be executed after the deletion is done
+* `deeplinkId`: The ID of the deeplink record
+* `callback`: the function that will be executed after the deletion is done
 
 #### example
 ```
