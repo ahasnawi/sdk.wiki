@@ -20,7 +20,7 @@ A deeplink can also be registered to be used with action items allowing the user
 
 this function is to register a deeplink into the appData.
 
-When a deeplink is registered it will be shown in the Control Panel action item dialogs when adding/editing an action item as shown below:
+Registered deeplinks can be selected in the Control Panel action item dialogs as highlighted below:
 
 ![Deep Link](https://s3-us-west-2.amazonaws.com/pluginserver.prod/docResources/actionItemDialog-withDeeplink.png)
 
