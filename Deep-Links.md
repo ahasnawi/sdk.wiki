@@ -22,7 +22,7 @@ this function is to register a deeplink into the appData.
 
 Registered deeplinks can be selected in the Control Panel action item dialogs as highlighted below:
 
-![Deep Link](https://s3-us-west-2.amazonaws.com/pluginserver.prod/docResources/actionItemDialog-withDeeplink-highlighted.png)
+![Deep Link](https://s3-us-west-2.amazonaws.com/pluginserver.prod/docResources/actionItemDialog-withDeeplink-highlighted.png?)
 
 In this example the developer has registered a deeplink with the name "John Doe" so that when the action item is executed it would navigate to the plugin passing the data that identifies "John Doe" allowing the plugin to internally navigate to that person.
 
