@@ -91,7 +91,7 @@ title: "Link to Twitter",
 url:"https://twitter.com/buildfire",
 action: "linkToSocialTwitter"
 ```
-![Deep Link](https://s3-us-west-2.amazonaws.com/pluginserver.prod/docResources/actionItemDialog-withDeeplink.png)
+![Deep Link](https://s3-us-west-2.amazonaws.com/pluginserver.prod/docResources/actionItemDialog-withDeeplink.png?)
 
 ### `buildfire.actionItems.execute(actionItem,callback)`
 This is to be used on the widget side. It will take a previously saved `actionItem` and execute it. If its a link it will open in a browser, if its a telephone number it will call that phone number, etc ...
