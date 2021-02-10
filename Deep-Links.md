@@ -30,7 +30,7 @@ For more info about action items dialog on control side please refer to [How-to-
 
 _Arguments:_
 * `options`: This object will hold the deeplink properties as follows:
-  * `deeplinkId`:  The ID of the deeplink record
+  * `id`:  The ID of the deeplink record
   * `name`:  the name of the deeplink in action items dialog
   * `deeplinkData`:  the data object that will be sent when navigating to the plugin through the action item
   * `imageUrl`: _[optional]_ An image url to show next to the deeplink in action items dialog
