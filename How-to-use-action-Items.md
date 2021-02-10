@@ -8,7 +8,7 @@ This function will be used in the control. This will popup a dialog for the App 
 * `options`
     * `showIcon` {bool}: Specifies if you want to show the "icon" (Default: false) and will return `iconUrl` in the callback
     * `allowNoAction` {bool}: Specifies if you want Allow no action as action type, this will be used in case you need the action Item to return the title and icon Url only, most probably you can use it for Carousel
-    * `actionTextLabel` {string}: an optional custom label to show next to the action item display text field
+    * `actionTextLabel` {string}: an optional custom label to show next to the action item display text field (Default: 'Action Button Text')
     * `hideActionText` {bool}: Does not ask the user to provide a display text value to the action item (Default: false)
 * `actionItem` this is an optional parameter that allows you to pass a previously saved actionItem that the user would like to edit
 * `callback` function that will be called when the action item dialog is completed
