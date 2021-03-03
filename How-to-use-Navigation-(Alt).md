@@ -20,7 +20,7 @@ If no community wall instance is found, it will try to look for a premium social
     * `title` (string) Optional. The title that should show up in the title bar once the plugin is loaded.
     * `queryString` (string) Optional. This is a query string that will be passed to the next plugin's `window.location.search`. example: `"name=Larry&age=36&showDetails=true"`
     * `wallUserIds` (array) Optional. Users Ids you want to create a wall id for, where the generated wall id for social users will be appended to the `options.querystring`. 
-    * `pluginOrder` (array) Optional. The developer can use this option to change the default order we will be using to look for instances based on the type _(community wall => premium social wall => social wall)_. Index 0 has the highest priority. Supported types are: `['community', 'premium_social', 'social']`
+    * `pluginTypeOrder` (array) Optional. The developer can use this option to change the default order we will be using to look for instances based on the type _(community wall => premium social wall => social wall)_. Index 0 has the highest priority. Supported types are: `['community', 'premium_social', 'social']`
 ***
 ### `buildfire.navigation.navigateHome ()`
 Closes out the current plugin and **navigates to the Home Plugin.**
