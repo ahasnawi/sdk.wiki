@@ -8,12 +8,15 @@ Use this method to **navigate away to a different plugin**. This is used commonl
     * `folderName` (string) Optional. The folder name of the plugin that you'd like to navigate to.
     * `title` (string) Optional. The title that should show up in the title bar once the plugin is loaded.
     * `queryString` (string) Optional. This is a query string that will be passed to the next plugin's `window.location.search`. example: `"name=Larry&age=36&showDetails=true"`
+
 At minimum either the plugin id or the instance id must be provided. If a plugin id is passed without an instance id then the first instance of the specified plugin type will be navigated to.
 ***
-### `buildfire.navigation.navigateToSocialWall (pluginData)`
-This method is quick shortcut to **navigate to premium social wall plugins** without having to specify the premium social wall plugin type id. A common use for it is to navigate to any social wall instance without having to specify an instance id or a plugin type id.
-* `pluginData` (object)
+### `buildfire.navigation.navigateToSocialWall (options, callback)`
+This method is quick shortcut to **navigate to the community wall plugin (by default)** or to (premium social wall, social) as fallbacks without having to specify the community wall plugin type id. A common use for it is to navigate to any community wall instance without having to specify an instance id or a plugin type id.
+* `options` (object)
+    * `pluginOrder` (array) Optional. The order of plugins you want to navigate to and their fallbacks. // [Default]: ['community', 'social2.0', 'social']
     * `title` (string) Optional. The title that should show up in the title bar once the plugin is loaded.
+    * `socialUserIds` (array) Optional. The ids of users you want to create a wall id for, where it (the wall id) will be added to the `options.querystring`. 
     * `queryString` (string) Optional. This is a query string that will be passed to the next plugin's `window.location.search`. example: `"name=Larry&age=36&showDetails=true"`
 ***
 ### `buildfire.navigation.navigateHome ()`
