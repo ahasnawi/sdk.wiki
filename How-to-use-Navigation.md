@@ -12,12 +12,15 @@ Use this method to **navigate away to a different plugin**. This is used commonl
 At minimum either the plugin id or the instance id must be provided. If a plugin id is passed without an instance id then the first instance of the specified plugin type will be navigated to.
 ***
 ### `buildfire.navigation.navigateToSocialWall (options, callback)`
-This method is quick shortcut to **navigate to the community wall plugin (by default)** or to (premium social wall, social) as fallbacks without having to specify the community wall plugin type id. A common use for it is to navigate to any community wall instance without having to specify an instance id or a plugin type id.
+This method is quick shortcut to **navigate to community wall plugins** without having to specify the community wall plugin type id. A common use for it is to navigate to any social wall instance without having to specify an instance id or a plugin type id.
+
+If no community wall instance is found, it will try to look for a premium social wall instance. if not lastly will check for a social wall instance.
+
 * `options` (object)
-    * `pluginOrder` (array) Optional. The order of plugins you want to navigate to and their fallbacks. // [Default]: ['community', 'social2.0', 'social']
     * `title` (string) Optional. The title that should show up in the title bar once the plugin is loaded.
-    * `socialUserIds` (array) Optional. The ids of users you want to create a wall id for, where it (the wall id) will be added to the `options.querystring`. 
     * `queryString` (string) Optional. This is a query string that will be passed to the next plugin's `window.location.search`. example: `"name=Larry&age=36&showDetails=true"`
+    * `wallUserIds` (array) Optional. Users Ids you want to create a wall id for, where the generated wall id for social users will be appended to the `options.querystring`. 
+    * `pluginTypeOrder` (array) Optional. The developer can use this option to change the default order we will be using to look for instances based on the type _(community wall => premium social wall => social wall)_. Index 0 has the highest priority. Supported types are: `['community', 'premium_social', 'social']`
 ***
 ### `buildfire.navigation.navigateHome ()`
 Closes out the current plugin and **navigates to the Home Plugin.**
